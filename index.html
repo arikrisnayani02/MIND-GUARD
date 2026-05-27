@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIND-GUARD App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="is-auth">
+
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/img/logo.png" alt="MindGuard Logo" class="logo-img">
+        <div class="logo-text">MIND-<span>GUARD</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="snav-home" onclick="goTo('home')">
+          <div class="nav-icon-wrap"><i data-lucide="layout-dashboard"></i></div>
+          Dashboard
+        </button>
+        <button class="nav-item" id="snav-mood" onclick="goTo('mood')">
+          <div class="nav-icon-wrap"><i data-lucide="smile"></i></div>
+          Mood Tracker
+        </button>
+        <button class="nav-item" id="snav-chat" onclick="goTo('chat')">
+          <div class="nav-icon-wrap"><i data-lucide="bot"></i></div>
+          Care-Bot
+        </button>
+        <button class="nav-item" id="snav-todo" onclick="goTo('todo')">
+          <div class="nav-icon-wrap"><i data-lucide="check-square"></i></div>
+          To-Do List
+        </button>
+        <button class="nav-item" id="snav-pro" onclick="goTo('pro')">
+          <div class="nav-icon-wrap"><i data-lucide="user-check"></i></div>
+          Psikolog
+      </nav>
+
+      <div class="sidebar-user" style="margin-bottom: 8px;">
+        <div class="user-ava"><i data-lucide="user" style="color:#fff;"></i></div>
+        <div>
+          <div class="user-name">Budi Santoso</div>
+          <div class="user-role">Mental Stable ✦ Streak 0 hari</div>
+        </div>
+      </div>
+
+      <button class="nav-item" onclick="logout()"
+        style="color: var(--coral); margin: 0 12px 20px 12px; background: var(--coral-lt); justify-content: center; font-weight: 700; width: calc(100% - 24px);">
+        <i data-lucide="log-out" style="width:18px; height:18px; margin-right: 6px;"></i> Keluar
+      </button>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- Mobile Top Bar -->
+      <div class="mobile-topbar">
+        <div class="mob-logo"><img src="assets/img/logo.png" alt="MindGuard Logo" class="logo-img-mob">
+          <div>MIND-<span>GUARD</span></div>
+        </div>
+        <div class="mob-logout" onclick="logout()"
+          style="cursor:pointer; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--coral-lt); color:var(--coral);"
+          title="Klik untuk Keluar"><i data-lucide="log-out" style="width:16px; height:16px;"></i></div>
+      </div>
+
+      <div class="content-area">
+
+        <!-- ══ SCREEN: AUTHENTICATION ══ -->
+        <div class="screen active" id="screen-auth">
+          <div class="auth-wrapper">
+            <div class="auth-header-container">
+              <div class="auth-logo">
+                <img src="assets/img/logo.png" alt="Mind-Guard Logo" class="auth-logo-img" />
+                <h1 class="auth-logo-text">
+                  <span class="text-dark">MIND-</span>
+                  <span class="text-teal">GUARD</span>
+                </h1>
+              </div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-card" id="form-login">
+              <div class="auth-title">Selamat Datang Kembali!</div>
+              <div class="auth-sub">Masuk untuk melanjutkan perjalananmu</div>
+
+              <div class="auth-group">
+                <label class="auth-label">Email</label>
+                <input type="email" class="auth-input" id="login-username" placeholder="Email">
+              </div>
+              <div class="auth-group">
+                <label class="auth-label">Password</label>
+                <input type="password" class="auth-input" id="login-password" placeholder="••••••••">
+              </div>
+
+              <button class="btn-primary mt-12" onclick="login(false)">Masuk Sekarang</button>
+
+              <div class="auth-toggle">
+                Belum punya akun? <a onclick="toggleAuthMode('register')">Daftar di sini</a>
+              </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-card" id="form-register" style="display:none">
+              <div class="auth-title">Buat Akun Baru</div>
+              <div class="auth-sub">Mulai perjalanan sehat mentalmu hari ini</div>
+
+              <div class="auth-group">
+                <label class="auth-label">Nama Lengkap</label>
+                <input type="text" class="auth-input" id="reg-name" placeholder="Nama">
+              </div>
+              <div class="auth-group">
+                <label class="auth-label">Email</label>
+                <input type="email" class="auth-input" id="reg-email" placeholder="Email">
+              </div>
+              <div class="auth-group">
+                <label class="auth-label">Password</label>
+                <input type="password" class="auth-input" id="reg-pass" placeholder="Buat password">
+              </div>
+
+              <button class="btn-primary mt-12" onclick="login(true)">Daftar & Mulai</button>
+
+              <div class="auth-toggle">
+                Sudah punya akun? <a onclick="toggleAuthMode('login')">Masuk di sini</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN: DASHBOARD ══ -->
+        <div class="screen" id="screen-home">
+          <div class="page-header">
+            <div class="page-title">Dashboard</div>
+            <div class="page-sub" id="dashboard-date">Selasa, 22 April 2026</div>
+          </div>
+
+          <!-- Hero -->
+          <div class="hero-card">
+            <div class="hero-greeting" id="dashboard-greeting">Selamat pagi,</div>
+            <div class="hero-name"><span class="hero-name-val">Budi Santoso</span> <span
+                style="display:inline-block; transform: scaleX(-1); margin-left: 2px;">👋</span></div>
+
+            <div class="hero-body">
+              <div class="hero-ring-wrap">
+                <svg width="96" height="96" viewBox="0 0 96 96">
+                  <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8" />
+                  <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="8"
+                    stroke-dasharray="239" stroke-dashoffset="239" stroke-linecap="round" />
+                </svg>
+                <div class="ring-val">
+                  <span class="ring-score">0</span>
+                  <span class="ring-lbl">MindScore</span>
+                </div>
+              </div>
+
+              <div class="hero-info">
+                <div class="status-badge"><span class="status-dot"></span>Mulai perjalananmu</div>
+                <div class="hero-desc">Catat mood pertamamu hari ini! <i data-lucide="heart"
+                    style="width:14px; height:14px; stroke: #fff; fill: #fff; vertical-align: middle;"></i></div>
+              </div>
+            </div>
+
+            <!-- Trend -->
+            <div class="trend-row">
+              <div class="trend-col">
+                <div class="t-bar" style="height:0%"></div>
+                <div class="t-day">Sen</div>
+              </div>
+              <div class="trend-col">
+                <div class="t-bar" style="height:0%"></div>
+                <div class="t-day">Sel</div>
+              </div>
+              <div class="trend-col">
+                <div class="t-bar" style="height:0%"></div>
+                <div class="t-day">Rab</div>
+              </div>
+              <div class="trend-col">
+                <div class="t-bar" style="height:0%"></div>
+                <div class="t-day">Kam</div>
+              </div>
+              <div class="trend-col">
+                <div class="t-bar" style="height:0%"></div>
+                <div class="t-day">Jum</div>
+              </div>
+              <div class="trend-col">
+                <div class="t-bar" style="height:0%"></div>
+                <div class="t-day">Sab</div>
+              </div>
+              <div class="trend-col">
+                <div class="t-bar today" style="height:0%"></div>
+                <div class="t-day today">Hari</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="flame" style="stroke: var(--amber); fill: var(--amber);"></i></div>
+              <div class="stat-val" id="stat-streak">0</div>
+              <div class="stat-label">Hari Streak</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="check-circle" style="stroke: var(--green);"></i></div>
+              <div class="stat-val" style="color:#22C55E" id="stat-tasks">0/0</div>
+              <div class="stat-label">Tugas Selesai</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="message-square" style="stroke: var(--indigo);"></i></div>
+              <div class="stat-val" style="color:var(--indigo)" id="stat-chat">0</div>
+              <div class="stat-label">Chat Hari Ini</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="section-title">Aksi Cepat</div>
+          <div class="qa-grid">
+            <div class="qa-card" onclick="goTo('mood')">
+              <div class="qa-icon"><i data-lucide="smile"></i></div>
+              <div class="qa-title">Mood Tracker</div>
+              <div class="qa-sub">Catat perasaanmu hari ini</div>
+            </div>
+            <div class="qa-card" onclick="goTo('chat')">
+              <div class="qa-icon"><i data-lucide="bot"></i></div>
+              <div class="qa-title">Care-Bot</div>
+              <div class="qa-sub">Curhat kapan aja, 24/7</div>
+            </div>
+            <div class="qa-card" onclick="goTo('todo')">
+              <div class="qa-icon"><i data-lucide="check-square"></i></div>
+              <div class="qa-title">To-Do Hari Ini</div>
+              <div class="qa-sub">Belum ada tugas</div>
+            </div>
+            <div class="qa-card" onclick="goTo('pro')">
+              <div class="qa-icon"><i data-lucide="user-check"></i></div>
+              <div class="qa-title">Psikolog</div>
+              <div class="qa-sub">Terhubung ke profesional</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN: MOOD ══ -->
+        <div class="screen" id="screen-mood">
+          <div class="page-header flex-between">
+            <div>
+              <div class="page-title">Mood Tracker</div>
+              <div class="page-sub" id="mood-date-display">Hari ini · Selasa, 22 Apr</div>
+            </div>
+            <button class="back-btn" onclick="goBack()"><i data-lucide="arrow-left"></i></button>
+          </div>
+
+          <div id="mood-entry">
+            <div class="mood-hero">
+              <div class="mood-q">Bagaimana perasaanmu<br>hari ini?</div>
+              <div class="mood-date">Pilih yang paling menggambarkan</div>
+
+              <div class="emoji-grid">
+                <button class="emoji-btn happy-btn" onclick="selectEmoji(this,'Senang','laugh','happy')">
+                  <i data-lucide="laugh" class="mood-icon happy"></i>
+                  <span class="e-lbl">Senang</span>
+                </button>
+                <button class="emoji-btn neutral-btn" onclick="selectEmoji(this,'Netral','meh','neutral')">
+                  <i data-lucide="meh" class="mood-icon neutral"></i>
+                  <span class="e-lbl">Netral</span>
+                </button>
+                <button class="emoji-btn sad-btn" onclick="selectEmoji(this,'Sedih','frown','sad')">
+                  <i data-lucide="frown" class="mood-icon sad"></i>
+                  <span class="e-lbl">Sedih</span>
+                </button>
+                <button class="emoji-btn angry-btn" onclick="selectEmoji(this,'Marah','angry','angry')">
+                  <i data-lucide="angry" class="mood-icon angry"></i>
+                  <span class="e-lbl">Marah</span>
+                </button>
+                <button class="emoji-btn stressed-btn" onclick="selectEmoji(this,'Stres','cloud-lightning','stressed')">
+                  <i data-lucide="cloud-lightning" class="mood-icon stressed"></i>
+                  <span class="e-lbl">Stres</span>
+                </button>
+              </div>
+
+              <div class="mood-textarea-wrap">
+                <div class="area-label">Ceritakan lebih lanjut (opsional)</div>
+                <textarea class="mood-textarea" placeholder="Hari ini aku ngerasa..."></textarea>
+              </div>
+
+              <button class="btn-primary" onclick="saveMood()">Simpan Mood Hari Ini</button>
+            </div>
+          </div>
+
+          <div id="mood-saved" style="display:none">
+            <div class="mood-saved-box">
+              <div class="saved-emoji-wrap" id="saved-emoji-wrap"
+                style="margin-bottom:14px; display:flex; justify-content:center;">
+                <i data-lucide="frown" class="mood-icon sad" style="width:56px; height:56px;"></i>
+              </div>
+              <div class="saved-title">Tersimpan! <i data-lucide="heart"
+                  style="display:inline-block; vertical-align:middle; width:20px; height:20px; stroke:var(--teal); fill:var(--teal);"></i>
+              </div>
+              <div class="saved-desc">Mood kamu hari ini sudah dicatat. Care-Bot siap mendengar jika kamu mau cerita
+                lebih.</div>
+              <button class="btn-primary" onclick="goTo('chat')" style="margin-bottom:10px">Chat dengan
+                Care-Bot</button>
+              <button class="btn-ghost" onclick="resetMood()">Catat ulang</button>
+            </div>
+          </div>
+
+          <div class="section-title mt-20">Riwayat 7 Hari</div>
+          <div class="mh-list" id="mh-list">
+            <div style="text-align:center; color:var(--text3); font-size:13px; padding:24px 0;">Belum ada riwayat mood
+              yang dicatat.</div>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN: CARE-BOT ══ -->
+        <div class="screen" id="screen-chat">
+          <div class="page-header flex-between mb-16">
+            <div>
+              <div class="page-title">Care-Bot</div>
+              <div class="page-sub">Teman curhat 24/7</div>
+            </div>
+            <button class="back-btn" onclick="goBack()"><i data-lucide="arrow-left"></i></button>
+          </div>
+
+          <div class="chat-container">
+            <!-- Backdrop mobile -->
+            <div class="chat-sidebar-backdrop" id="chat-sidebar-backdrop" onclick="toggleChatSidebar()"></div>
+            <div class="chat-sidebar" id="chat-sidebar">
+              <div class="chat-sb-header" style="display:flex; align-items:center; justify-content:space-between;">
+                <span>Riwayat Chat</span>
+                <!-- Tombol kembali ke chat (hanya terlihat di mobile) -->
+                <button class="back-btn sidebar-back-mobile" onclick="toggleChatSidebar()"
+                  style="width:32px; height:32px;" title="Kembali ke chat">
+                  <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </button>
+              </div>
+              <button class="chat-new-btn" onclick="startNewChat()"><i data-lucide="plus"></i> Chat Baru</button>
+              <div id="chat-history-list" class="chat-history-list"></div>
+            </div>
+            <div class="chat-layout">
+              <div class="chat-top">
+                <button class="sidebar-toggle-btn" onclick="toggleChatSidebar()">
+                  <i data-lucide="arrow-left" id="sidebar-toggle-icon"></i>
+                </button>
+                <div class="bot-ava"><i data-lucide="bot" style="stroke:#fff; width:22px; height:22px;"></i></div>
+                <div>
+                  <div class="bot-nm">Care-Bot</div>
+                  <div class="bot-st">Online · Siap mendengar</div>
+                </div>
+              </div>
+
+              <div class="chat-msgs" id="chat-msgs">
+              </div>
+
+              <div class="chat-sugs">
+                <div class="sug-chip" onclick="sendSug(this)">Skripsi lagi stuck</div>
+                <div class="sug-chip" onclick="sendSug(this)">Ngerasa sendiri</div>
+                <div class="sug-chip" onclick="sendSug(this)">Butuh motivasi</div>
+                <div class="sug-chip" onclick="sendSug(this)">Mau cerita lainnya</div>
+              </div>
+
+              <div class="chat-input-row">
+                <input class="chat-inp" id="chat-in" placeholder="Ketik pesanmu..."
+                  onkeydown="if(event.key==='Enter')sendMsg()">
+                <button class="send-btn" onclick="sendMsg()"><i data-lucide="send"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN: TO-DO ══ -->
+        <div class="screen" id="screen-todo">
+          <div class="page-header flex-between">
+            <div>
+              <div class="page-title">To-Do Hari Ini</div>
+              <div class="page-sub" id="todo-date-display">Selasa, 22 Apr 2026</div>
+            </div>
+            <button class="back-btn" onclick="goBack()"><i data-lucide="arrow-left"></i></button>
+          </div>
+
+          <div class="todo-stats-row">
+            <div class="ts-card">
+              <div class="ts-val" id="td-done">1</div>
+              <div class="ts-lbl">Selesai</div>
+            </div>
+            <div class="ts-card">
+              <div class="ts-val" id="td-left" style="color:var(--amber)">3</div>
+              <div class="ts-lbl">Tersisa</div>
+            </div>
+            <div class="ts-card">
+              <div class="ts-val" id="td-pct" style="color:var(--indigo)">25%</div>
+              <div class="ts-lbl">Progress</div>
+            </div>
+          </div>
+
+
+          <!-- Tombol tambah kegiatan -->
+          <button class="btn-primary mb-8" id="todo-add-toggle-btn" onclick="toggleTodoForm()"
+            style="display:flex; align-items:center; gap:8px; width:100%; justify-content:center;">
+            <i data-lucide="plus" style="width:18px; height:18px;"></i> Tambah Kegiatan
+          </button>
+
+          <!-- Form tambah kegiatan (tersembunyi secara default) -->
+          <div id="todo-form-panel"
+            style="display:none; background:var(--card); border:var(--glass-border); border-radius:var(--radius-lg); padding:18px; margin-bottom:16px; box-shadow:var(--shadow-md);">
+            <div
+              style="font-family:var(--font-head); font-weight:700; font-size:14px; color:var(--text); margin-bottom:12px;">
+              Kegiatan Baru</div>
+            <input class="todo-inp" id="todo-input" placeholder="Nama kegiatan..."
+              onkeydown="if(event.key==='Enter')addTodo()" style="margin-bottom:12px;">
+            <select id="todo-category" class="todo-inp" style="margin-bottom:16px; font-weight:600; cursor:pointer;">
+              <option value="" disabled selected hidden>Pilih Kategori</option>
+              <option value="Belajar">✨ Belajar</option>
+              <option value="Olahraga">💪 Olahraga</option>
+              <option value="Self Care">🌱 Self Care</option>
+              <option value="Pekerjaan">💼 Pekerjaan</option>
+              <option value="Belanja">🛍️ Belanja</option>
+              <option value="Sosial">🤝 Sosial</option>
+              <option value="Hiburan">🎧 Hiburan</option>
+              <option value="Kesehatan">❤️‍🩹 Kesehatan</option>
+              <option value="Lainnya">📌 Lainnya</option>
+              <option value="__custom__">➕ Tambah Kategori</option>
+            </select>
+            <!-- Input kategori kustom -->
+            <input class="todo-inp" id="todo-custom-category" placeholder="Nama kategori baru..."
+              style="margin-bottom:16px; display:none;">
+            <div style="display:flex; gap:8px;">
+              <button class="btn-primary" onclick="addTodo()" style="flex:1;"><i data-lucide="check"
+                  style="width:16px;height:16px;margin-right:4px;vertical-align:middle;"></i>Simpan</button>
+              <button class="btn-ghost" onclick="toggleTodoForm()" style="flex:1;">Batal</button>
+            </div>
+          </div>
+
+
+
+          <div class="section-title">Semua Kegiatan</div>
+          <div class="todo-list" id="todo-list">
+            <div style="text-align:center; color:var(--text3); font-size:13px; padding:24px 0;">Belum ada kegiatan.
+              Tambahkan di atas!</div>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN: PHQ-9 ══ -->
+        <div class="screen" id="screen-phq">
+          <div class="page-header flex-between">
+            <div>
+              <div class="page-title">Asesmen PHQ-9</div>
+              <div class="page-sub">Evaluasi kesehatan mental awal</div>
+            </div>
+          </div>
+
+          <div id="phq-questions">
+            <div class="phq-progress-wrap">
+              <div class="phq-bar-bg">
+                <div class="phq-bar-fill" id="phq-bar" style="width:11%"></div>
+              </div>
+              <div class="phq-step-lbl" id="phq-step-label">Pertanyaan 1 dari 9</div>
+            </div>
+
+            <div class="phq-card">
+              <div class="phq-q" id="phq-q"></div>
+              <div class="phq-hint">Dalam 2 minggu terakhir, seberapa sering kamu mengalami ini?</div>
+              <div class="phq-opts" id="phq-opts"></div>
+            </div>
+
+            <div class="phq-nav-row">
+              <button class="phq-btn-back" id="phq-back-btn" onclick="phqBack()"><i data-lucide="arrow-left"
+                  style="width:14px; height:14px; margin-right:4px;"></i> Kembali</button>
+              <button class="phq-btn-next" onclick="phqNext()">Lanjut <i data-lucide="arrow-right"
+                  style="width:14px; height:14px; margin-left:4px;"></i></button>
+            </div>
+          </div>
+
+          <div id="phq-result-screen" style="display:none">
+            <div class="result-box">
+              <div class="res-icon-wrap" style="display:flex; justify-content:center; margin-bottom:16px;">
+                <i data-lucide="heart" style="width:56px; height:56px; stroke:var(--coral); fill:var(--coral);"></i>
+              </div>
+              <div class="res-hint">MindScore Awal Kamu</div>
+              <div class="res-score" id="res-score">44</div>
+              <div class="res-label" id="res-label">Mental At-Risk</div>
+
+              <div class="res-info-card">
+                <h4>Apa artinya?</h4>
+                <p id="res-desc">Kamu mungkin sedang merasakan beban yang cukup berat. Sistem MIND-GUARD akan memantau
+                  kondisimu setiap hari.</p>
+              </div>
+              <div class="res-info-card">
+                <h4>Langkah Selanjutnya</h4>
+                <p>MIND-GUARD akan mulai memantau kondisi mentalmu secara adaptif. Cukup catat mood harian dan
+                  berinteraksi seperti biasa sistem yang akan bekerja untukmu. 💙</p>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="finishPhq()">Mulai Pemantauan <i data-lucide="arrow-right"
+                style="width:16px; height:16px; margin-left:4px; vertical-align:middle;"></i></button>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN: PSIKOLOG ══ -->
+        <div class="screen" id="screen-pro">
+          <div class="page-header flex-between">
+            <div>
+              <div class="page-title">Psikolog</div>
+              <div class="page-sub">Terhubung via HIMPSI</div>
+            </div>
+            <button class="back-btn" onclick="goBack()"><i data-lucide="arrow-left"></i></button>
+          </div>
+
+          <div class="ews-card">
+            <div class="ews-head">
+              <i data-lucide="alert-triangle"
+                style="stroke:#92400E; width:18px; height:18px; display:inline-block; vertical-align:middle;"></i>
+              <span class="ews-title">Early Warning System</span>
+            </div>
+            <div class="ews-body">Sistem mendeteksi pola stres yang meningkat selama 7 hari terakhir. Pertimbangkan
+              untuk berbicara dengan psikolog profesional.</div>
+            <div class="ews-btns">
+              <button class="ews-btn pri">Lihat Detail</button>
+              <button class="ews-btn sec">Ingatkan Nanti</button>
+            </div>
+          </div>
+
+          <div class="section-title">Psikolog Terdekat</div>
+
+          <div class="pro-card">
+            <div class="pro-photo"><img src="assets/img/dr_sari_dewi.png" alt="Dr. Sari Dewi, M.Psi"></div>
+            <div class="pro-info">
+              <div class="pro-name">Dr. Sari Dewi, M.Psi</div>
+              <div class="pro-spec">Psikolog Klinis · HIMPSI</div>
+              <div class="pro-detail"><i data-lucide="map-pin" class="map-icon"></i> 2.1 km · Klinik Mentari</div>
+              <div class="pro-rating"><i data-lucide="star" class="star-icon"></i> 4.9 <span>(128 ulasan)</span></div>
+              <div class="pro-actions">
+                <button class="pro-btn pri">Buat Janji</button>
+                <button class="pro-btn sec">Profil</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-card">
+            <div class="pro-photo"><img src="assets/img/dr_rizky_pratama.png" alt="Rizky Pratama, S.Psi., M.Psi"></div>
+            <div class="pro-info">
+              <div class="pro-name">Rizky Pratama, S.Psi., M.Psi</div>
+              <div class="pro-spec">Psikolog Klinis · HIMPSI</div>
+              <div class="pro-detail"><i data-lucide="map-pin" class="map-icon"></i> 3.4 km · Puskesmas Denpasar Utara
+              </div>
+              <div class="pro-rating"><i data-lucide="star" class="star-icon"></i> 4.7 <span>(94 ulasan)</span></div>
+              <div class="pro-actions">
+                <button class="pro-btn pri">Buat Janji</button>
+                <button class="pro-btn sec">Profil</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-card">
+            <div class="pro-photo"><img src="assets/img/dr_lestari_handayani.png" alt="Lestari Handayani, M.Psi"></div>
+            <div class="pro-info">
+              <div class="pro-name">Lestari Handayani, M.Psi</div>
+              <div class="pro-spec">Psikolog Anak & Remaja · HIMPSI</div>
+              <div class="pro-detail"><i data-lucide="map-pin" class="map-icon"></i> 5.0 km · RS Sanglah · Online
+                tersedia</div>
+              <div class="pro-rating"><i data-lucide="star" class="star-icon"></i> 4.8 <span>(211 ulasan)</span></div>
+              <div class="pro-actions">
+                <button class="pro-btn pri">Konsultasi Online</button>
+                <button class="pro-btn sec">Profil</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content-area -->
+    </main><!-- /main -->
+
+    <!-- ── BOTTOM NAVIGATION (MOBILE) ── -->
+    <div class="mobile-nav">
+      <button class="mob-nav-btn active" id="mnav-home" onclick="goTo('home')">
+        <span class="mob-nav-icon"><i data-lucide="layout-dashboard"></i></span>
+        <span class="mob-nav-text">Beranda</span>
+      </button>
+      <button class="mob-nav-btn" id="mnav-mood" onclick="goTo('mood')">
+        <span class="mob-nav-icon"><i data-lucide="smile"></i></span>
+        <span class="mob-nav-text">Mood</span>
+      </button>
+      <button class="mob-nav-btn" id="mnav-chat" onclick="goTo('chat')">
+        <span class="mob-nav-icon"><i data-lucide="bot"></i></span>
+        <span class="mob-nav-text">Care-Bot</span>
+      </button>
+      <button class="mob-nav-btn" id="mnav-todo" onclick="goTo('todo')">
+        <span class="mob-nav-icon"><i data-lucide="check-square"></i></span>
+        <span class="mob-nav-text">To-Do</span>
+      </button>
+      <button class="mob-nav-btn" id="mnav-pro" onclick="goTo('pro')">
+        <span class="mob-nav-icon"><i data-lucide="user-check"></i></span>
+        <span class="mob-nav-text">Psikolog</span>
+      </button>
+    </div>
+
+  </div><!-- /app-shell -->
+
+  <script src="script.js?v=6"></script>
+</body>
+
+</html>
